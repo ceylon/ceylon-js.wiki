@@ -108,7 +108,7 @@ Native interfaces work the same way as native classes, except that there's no in
 
 If you need to define a native constructor, just place the function under the directory with the same name as the type's constructor. The native code must contain a function with the constructor's name, which is `<Type>_<Constructor>`, and must have as many parameters as the constructor, plus one or two more: If the class has type parameters, that will be the next-to-last argument; and the last argument will be the instance (which may or may not exist at this point). The function must contain the initialization code for the type, the code to create a new instance if needed, a call to the type's inheritance initializer (only available for types that have constructors), and the full initialization code for the instance:
 
-```ceylon
+```js
 function MyType_MyConstructor(typeArguments,inst) {
   $init$MyType();
   if (inst===undefined)inst=new MyType.$$;
