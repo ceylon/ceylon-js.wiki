@@ -2,6 +2,8 @@
 
 The ceylon-js compiler can interweave native JS code with the code generated from Ceylon sources. Simply add files with .js suffix to the specified sources and the content of those files will be copied to the resulting module.
 
+This code will be added _as is_, no transformations are done on it. The text is simply copied. This means if you want to export anything, you must do it manually. The `exports` object is named `ex$` for brevity, so you can add a line such as `ex$.myfun=myfun;` to export your own native JS function.
+
 ## Compiling native declarations
 
 For declarations annotated `native`, the compiler can look for a corresponding native JavaScript file and, if found, it will use its contents instead of compiling the declaration (or definition). In general, the native file must have the name of the declaration but with a `.js` suffix; however the are some additional rules depending on the type of the declaration:
